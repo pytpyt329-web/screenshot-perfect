@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Shared navigation and project state live in StudioShell around the root Outlet, so page switches preserve workspace filters.
+- The dashboard lives at / and named workspace pages use /studio/$studio with validated slugs and page-specific metadata.
+- Load initial project data via a public publishable-key server function and TanStack Query; browser inserts use the generated RLS-scoped client, never an admin client.
+- The initial workspace is shared and public with read access and constrained new-project inserts only; do not expose edit/delete or imply private user ownership without adding authentication.
+- Keep demo aggregate totals separate from stored project metadata; selected-project statistics derive from that project's saved fields.

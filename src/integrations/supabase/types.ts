@@ -14,7 +14,157 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      characters: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          name: string
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          name: string
+          project_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          name?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "characters_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      episodes: {
+        Row: {
+          created_at: string
+          episode_number: number
+          id: string
+          project_id: string
+          script: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          episode_number: number
+          id?: string
+          project_id: string
+          script?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          episode_number?: number
+          id?: string
+          project_id?: string
+          script?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "episodes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          character_count: number
+          created_at: string
+          description: string
+          episode_count: number
+          genre: string
+          id: string
+          progress: number
+          scene_count: number
+          subtitle: string
+          title: string
+          videos: number
+          words: number
+        }
+        ComputedFields: never
+        Insert: {
+          character_count?: number
+          created_at?: string
+          description?: string
+          episode_count?: number
+          genre: string
+          id?: string
+          progress?: number
+          scene_count?: number
+          subtitle?: string
+          title: string
+          videos?: number
+          words?: number
+        }
+        Update: {
+          character_count?: number
+          created_at?: string
+          description?: string
+          episode_count?: number
+          genre?: string
+          id?: string
+          progress?: number
+          scene_count?: number
+          subtitle?: string
+          title?: string
+          videos?: number
+          words?: number
+        }
+        Relationships: []
+      }
+      scenes: {
+        Row: {
+          created_at: string
+          description: string
+          episode_id: string
+          id: string
+          scene_number: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string
+          episode_id: string
+          id?: string
+          scene_number: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          episode_id?: string
+          id?: string
+          scene_number?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "scenes_episode_id_fkey"
+            columns: ["episode_id"]
+            isOneToOne: false
+            referencedRelation: "episodes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
