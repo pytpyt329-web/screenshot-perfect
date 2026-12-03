@@ -1,0 +1,4 @@
+GRANT INSERT ON public.characters, public.episodes, public.scenes TO anon, authenticated;
+CREATE POLICY "Add shared characters" ON public.characters FOR INSERT TO anon, authenticated WITH CHECK (length(btrim(name)) between 1 and 120 AND length(description) <= 2000);
+CREATE POLICY "Add shared episodes" ON public.episodes FOR INSERT TO anon, authenticated WITH CHECK (length(btrim(title)) between 1 and 160 AND length(script) <= 20000 AND episode_number between 1 and 999);
+CREATE POLICY "Add shared scenes" ON public.scenes FOR INSERT TO anon, authenticated WITH CHECK (length(btrim(title)) between 1 and 160 AND length(description) <= 2000 AND scene_number between 1 and 999);
