@@ -85,46 +85,88 @@ export type Database = {
       }
       projects: {
         Row: {
+          audience: string
+          beginning: string
           character_count: number
+          climax: string
+          conflict: string
           created_at: string
           description: string
           episode_count: number
+          episode_duration: string
           genre: string
+          hero_image_url: string
           id: string
+          logline: string
+          overall_plot: string
           progress: number
+          resolution: string
           scene_count: number
+          settings: NonNullable<Json>
+          spoken_language: string
           subtitle: string
+          synopsis: string
           title: string
+          tone: string
           videos: number
+          visual_style: string
           words: number
         }
         ComputedFields: never
         Insert: {
+          audience?: string
+          beginning?: string
           character_count?: number
+          climax?: string
+          conflict?: string
           created_at?: string
           description?: string
           episode_count?: number
+          episode_duration?: string
           genre: string
+          hero_image_url?: string
           id?: string
+          logline?: string
+          overall_plot?: string
           progress?: number
+          resolution?: string
           scene_count?: number
+          settings?: NonNullable<Json>
+          spoken_language?: string
           subtitle?: string
+          synopsis?: string
           title: string
+          tone?: string
           videos?: number
+          visual_style?: string
           words?: number
         }
         Update: {
+          audience?: string
+          beginning?: string
           character_count?: number
+          climax?: string
+          conflict?: string
           created_at?: string
           description?: string
           episode_count?: number
+          episode_duration?: string
           genre?: string
+          hero_image_url?: string
           id?: string
+          logline?: string
+          overall_plot?: string
           progress?: number
+          resolution?: string
           scene_count?: number
+          settings?: NonNullable<Json>
+          spoken_language?: string
           subtitle?: string
+          synopsis?: string
           title?: string
+          tone?: string
           videos?: number
+          visual_style?: string
           words?: number
         }
         Relationships: []

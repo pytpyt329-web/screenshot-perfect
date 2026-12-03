@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewProjectRouteImport } from './routes/new-project'
 import { Route as StudioStudioRouteImport } from './routes/studio.$studio'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewProjectRoute = NewProjectRouteImport.update({
+  id: '/new-project',
+  path: '/new-project',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioStudioRoute = StudioStudioRouteImport.update({
@@ -25,27 +31,31 @@ const StudioStudioRoute = StudioStudioRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/new-project': typeof NewProjectRoute
   '/studio/$studio': typeof StudioStudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/new-project': typeof NewProjectRoute
   '/studio/$studio': typeof StudioStudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/new-project': typeof NewProjectRoute
   '/studio/$studio': typeof StudioStudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/studio/$studio'
+  fullPaths: '/' | '/new-project' | '/studio/$studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/studio/$studio'
-  id: '__root__' | '/' | '/studio/$studio'
+  to: '/' | '/new-project' | '/studio/$studio'
+  id: '__root__' | '/' | '/new-project' | '/studio/$studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  NewProjectRoute: typeof NewProjectRoute
   StudioStudioRoute: typeof StudioStudioRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-project': {
+      id: '/new-project'
+      path: '/new-project'
+      fullPath: '/new-project'
+      preLoaderRoute: typeof NewProjectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio/$studio': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  NewProjectRoute: NewProjectRoute,
   StudioStudioRoute: StudioStudioRoute,
 }
 export const routeTree = rootRouteImport
