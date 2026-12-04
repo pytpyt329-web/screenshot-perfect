@@ -1,0 +1,3 @@
+ALTER TABLE public.episodes ADD COLUMN summary text NOT NULL DEFAULT '', ADD COLUMN key_conflict text NOT NULL DEFAULT '', ADD COLUMN cliffhanger text NOT NULL DEFAULT '', ADD COLUMN estimated_duration text NOT NULL DEFAULT '';
+DROP POLICY "Add shared episodes" ON public.episodes;
+CREATE POLICY "Add shared episodes" ON public.episodes FOR INSERT TO anon, authenticated WITH CHECK (length(btrim(title)) BETWEEN 1 AND 160 AND length(script) <= 20000 AND episode_number BETWEEN 1 AND 999 AND char_length(summary||key_conflict||cliffhanger) <= 6000 AND char_length(estimated_duration) <= 60);

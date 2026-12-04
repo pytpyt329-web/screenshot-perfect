@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Json } from '@/integrations/supabase/types';
 export const genres = ['โรแมนติกแฟนตาซี', 'แฟนตาซี', 'ย้อนยุค', 'โรแมนติก', 'ร่วมสมัย', 'ไซไฟ', 'สยองขวัญ'] as const;
 export const aspectRatios = ['9:16', '16:9', '1:1', '4:5'] as const;
 const text = (max: number) => z.string().trim().max(max);
@@ -12,6 +13,6 @@ export const projectSchema = z.object({
 });
 export type ProjectSettings = z.infer<typeof settingsSchema>;
 export type Project = { id: string; title: string; genre: string; description: string; subtitle: string; progress: number; episode_count: number; character_count: number; scene_count: number; words: number; videos: number; created_at: string;
- episode_duration: string; audience: string; visual_style: string; spoken_language: string; tone: string; hero_image_url: string; logline: string; synopsis: string; overall_plot: string; beginning: string; conflict: string; climax: string; resolution: string; settings: unknown };
+ episode_duration: string; audience: string; visual_style: string; spoken_language: string; tone: string; hero_image_url: string; logline: string; synopsis: string; overall_plot: string; beginning: string; conflict: string; climax: string; resolution: string; settings: NonNullable<Json> };
 export function filterProjects(projects: Project[], search: string, selected: string) { return projects.filter(p => (selected === 'all' || p.id === selected) && p.title.toLowerCase().includes(search.trim().toLowerCase())); }
 export function dashboardStats(projects: Project[], selected: string) { const p = projects.find(p => p.id === selected); if (p) return [1,p.episode_count,p.character_count,p.scene_count,p.words,p.videos]; return [12 + Math.max(0,projects.length-3),48,32,156,24500,18]; }

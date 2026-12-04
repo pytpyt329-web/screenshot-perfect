@@ -49,28 +49,40 @@ export type Database = {
       }
       episodes: {
         Row: {
+          cliffhanger: string
           created_at: string
           episode_number: number
+          estimated_duration: string
           id: string
+          key_conflict: string
           project_id: string
           script: string
+          summary: string
           title: string
         }
         ComputedFields: never
         Insert: {
+          cliffhanger?: string
           created_at?: string
           episode_number: number
+          estimated_duration?: string
           id?: string
+          key_conflict?: string
           project_id: string
           script?: string
+          summary?: string
           title: string
         }
         Update: {
+          cliffhanger?: string
           created_at?: string
           episode_number?: number
+          estimated_duration?: string
           id?: string
+          key_conflict?: string
           project_id?: string
           script?: string
+          summary?: string
           title?: string
         }
         Relationships: [
