@@ -76,7 +76,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery),
+  // A failed server fetch must not blank the whole page: the shell's
+  // useSuspenseQuery retries from the browser, where the error is recoverable.
+  loader: ({ context }) => context.queryClient.ensureQueryData(projectsQuery).catch(() => undefined),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
